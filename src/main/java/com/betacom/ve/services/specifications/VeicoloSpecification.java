@@ -15,7 +15,13 @@ import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
 public class VeicoloSpecification {
-
+	/*
+	 * cb.equal(a, b)	a = b
+     * cb.and(p1, p2)	p1 AND p2
+     * cb.or(p1, p2)	p1 OR p2
+     * cb.not(p1)	NOT p1
+     * cb.like(a, pattern)	a LIKE pattern
+	 */
     public static Specification<Veicolo> search(VeicoloFilterReq filter) {
     	log.debug("search (specification) {}", filter);
     	

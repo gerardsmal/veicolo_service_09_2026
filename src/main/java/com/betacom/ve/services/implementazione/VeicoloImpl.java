@@ -161,12 +161,25 @@ public class VeicoloImpl implements IVeicoliServices{
 	public PageResponseDTO<VeicoloDTO> findByPage(Integer page, Integer size, String sortBy, String direction,
 			Integer id, Integer tipo, String categoria, String alimentazione, Integer colore, Integer marca,
 			String targa, Integer porte) {
-		log.debug("findByPage page:{} size:{} {}/{}/{}/{}/{}/{}/{}/{}",page, size, id, tipo, categoria, alimentazione, colore, marca, targa, porte);
+
+		VeicoloFilterReq filter = VeicoloFilterReq.builder()
+				.id(id)
+				.tipo(tipo)
+				.categoria(categoria)
+				.alimentazione(alimentazione)
+				.colore(colore)
+				.marca(marca)
+				.targa(targa)
+				.porte(porte)
+				.build();
+		log.debug("find {}", filter);
+
 		if (page == null) page=0;
 		if (size == null) size=5;
 		if (sortBy == null) sortBy = "id";
 		if (direction == null) direction = "desc";
-		
+		log.debug("page: {}, size:{}, sortby:{}, direction {}", page, size, sortBy, direction);
+	
 	    Sort.Direction sortDirection =
 	            "desc".equalsIgnoreCase(direction) ? Sort.Direction.DESC : Sort.Direction.ASC;
 
@@ -176,8 +189,9 @@ public class VeicoloImpl implements IVeicoliServices{
 	    		size,
 	            Sort.by(sortDirection, sortBy)
 	        );
-	    Page<Veicolo> result = veR.searchByFilterPaging(id, tipo, categoria, alimentazione, colore, marca, targa, porte, pageable);
-	    
+//	    Page<Veicolo> result = veR.searchByFilterPaging(id, tipo, categoria, alimentazione, colore, marca, targa, porte, pageable);
+	    Page<Veicolo> result = veR.findAll(VeicoloSpecification.search(filter), pageable);
+		    
 	    return PageResponseDTO.<VeicoloDTO>builder()
 	    	    .content(veiM.builVeicoloDTO(result.getContent()))
 	    	    .page(result.getNumber())
