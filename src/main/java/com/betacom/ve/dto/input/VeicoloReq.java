@@ -43,5 +43,7 @@ public class VeicoloReq {
 	
 	@NotNull (groups = ValidationGroups.Create.class , message ="prezzo_invalid")
 	private Double prezzo;
+	
+	private String image;
 }
 

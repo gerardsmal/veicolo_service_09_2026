@@ -6,13 +6,14 @@ import org.springframework.stereotype.Component;
 
 import com.betacom.ve.dto.output.VeicoloDTO;
 import com.betacom.ve.models.Veicolo;
+import com.betacom.ve.rest.UtilitiesClient;
 
 import lombok.RequiredArgsConstructor;
 
 @RequiredArgsConstructor
 @Component
 public class VeicoloMapper {
-	//private final IUploadServices uplS; 
+	private final UtilitiesClient utilRest; 
 	
 	public  VeicoloDTO builVeicoloDTO(Veicolo v) {
 		return VeicoloDTO.builder()
@@ -21,7 +22,7 @@ public class VeicoloMapper {
 				.modello(v.getModello())
 				.annoProduzione(v.getAnnoProduzione())
 				.prezzo(v.getPrezzo())
-	//			.image(v.getImage() == null ? null : uplS.buildUrl(v.getImage()))
+				.image(v.getImage() == null ? null : (String)utilRest.getImageUrl(v.getImage()))
 				.dataInserimento(v.getDataInserimento())
 				.tipoVeicolo(TipoVeicoloMapper.tipoVeicoloToDTO(v.getTipoVeicolo()))
 				.categoria(KeyStringMapper.keyStringToDTO(v.getCategorie()))

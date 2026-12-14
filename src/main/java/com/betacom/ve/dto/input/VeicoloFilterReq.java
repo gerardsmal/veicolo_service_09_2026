@@ -13,8 +13,8 @@ public class VeicoloFilterReq {
 
 	private Integer id;
     private Integer tipo;
-    private String categoria;
-    private String alimentazione;
+    private Integer categoria;
+    private Integer alimentazione;
     private Integer colore;
     private Integer marca;
     private String targa;

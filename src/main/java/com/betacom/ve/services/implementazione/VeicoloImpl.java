@@ -80,7 +80,17 @@ public class VeicoloImpl implements IVeicoliServices{
 		
 		return veR.save(v).getId();
 	}
+	
+	@Transactional
+	@Override
+	public void update(VeicoloReq req, Integer id) throws Exception {
+		log.debug("Update via id veicolo");
+		Veicolo vei = veR.findById(id)
+				.orElseThrow(() -> new AcademyException("veicolo_ntfnd"));
+		update(req, vei);
+	}
 
+	
 	@Transactional
 	@Override
 	public void update(VeicoloReq req, Veicolo v) throws Exception {
@@ -118,11 +128,12 @@ public class VeicoloImpl implements IVeicoliServices{
 		Optional.ofNullable(req.getModello()).ifPresent(v::setModello);
 		Optional.ofNullable(req.getNumeroRuote()).ifPresent(v::setNumeroRuote);
 		Optional.ofNullable(req.getPrezzo()).ifPresent(v::setPrezzo);
+		Optional.ofNullable(req.getImage()).ifPresent(v::setImage);
 		veR.save(v);
 	}
 
 	@Override
-	public List<VeicoloDTO> find(Integer id, Integer tipo, String categoria, String alimentazione, Integer colore,
+	public List<VeicoloDTO> find(Integer id, Integer tipo, Integer categoria, Integer alimentazione, Integer colore,
 			Integer marca, String targa, Integer porte) {
 		VeicoloFilterReq filter = VeicoloFilterReq.builder()
 				.id(id)
@@ -136,14 +147,6 @@ public class VeicoloImpl implements IVeicoliServices{
 				.build();
 		log.debug("find {}", filter);
 		List<Veicolo> lV = veR.findAll(VeicoloSpecification.search(filter));
-		
-		
-//		log.debug("find {}/{}/{}/{}/{}/{}/{}/{}", id, tipo, categoria, alimentazione, colore, marca, targa, porte);
-//		
-//		List<Veicolo> lV = veR.searchByFilter(id, tipo, categoria, alimentazione, colore, marca, targa, porte);
-//		
-//		log.debug("Size:" + lV.size());
-		
 		
 		return veiM.builVeicoloDTO(lV);
 	}
@@ -159,7 +162,7 @@ public class VeicoloImpl implements IVeicoliServices{
 
 	@Override
 	public PageResponseDTO<VeicoloDTO> findByPage(Integer page, Integer size, String sortBy, String direction,
-			Integer id, Integer tipo, String categoria, String alimentazione, Integer colore, Integer marca,
+			Integer id, Integer tipo, Integer categoria, Integer alimentazione, Integer colore, Integer marca,
 			String targa, Integer porte) {
 
 		VeicoloFilterReq filter = VeicoloFilterReq.builder()
@@ -189,7 +192,6 @@ public class VeicoloImpl implements IVeicoliServices{
 	    		size,
 	            Sort.by(sortDirection, sortBy)
 	        );
-//	    Page<Veicolo> result = veR.searchByFilterPaging(id, tipo, categoria, alimentazione, colore, marca, targa, porte, pageable);
 	    Page<Veicolo> result = veR.findAll(VeicoloSpecification.search(filter), pageable);
 		    
 	    return PageResponseDTO.<VeicoloDTO>builder()
@@ -203,5 +205,6 @@ public class VeicoloImpl implements IVeicoliServices{
 	    	    .build();
 	    
 	}
+
 	
 }

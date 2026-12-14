@@ -11,12 +11,13 @@ public interface IVeicoliServices {
 	Integer create(VeicoloReq req) throws Exception;
 	
 	void update(VeicoloReq req, Veicolo veicolo) throws Exception;
+	void update(VeicoloReq req, Integer id) throws Exception;
 		
-	List<VeicoloDTO> find(Integer id, Integer tipo, String categoria, 
-			String alimentazione, Integer colore, Integer marca, String targa, Integer porte);
+	List<VeicoloDTO> find(Integer id, Integer tipo, Integer categoria, 
+			Integer alimentazione, Integer colore, Integer marca, String targa, Integer porte);
 	
-	PageResponseDTO<VeicoloDTO> findByPage(Integer page, Integer size, String sortBy, String direction,Integer id, Integer tipo, String categoria, 
-			String alimentazione, Integer colore, Integer marca, String targa, Integer porte);
+	PageResponseDTO<VeicoloDTO> findByPage(Integer page, Integer size, String sortBy, String direction,Integer id, Integer tipo, Integer categoria, 
+			Integer alimentazione, Integer colore, Integer marca, String targa, Integer porte);
 	
 	VeicoloDTO getById(Integer id) throws Exception;
 	
